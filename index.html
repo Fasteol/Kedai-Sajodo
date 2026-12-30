@@ -2,6 +2,35 @@
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
+    <!-- Google Analytics 4 • Landing Page Kedai Sajodo -->
+    <script>
+      (() => {
+        const measurementId = "G-BVLCM8P7PG";
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag("js", new Date());
+        gtag("config", measurementId);
+        const tag = document.createElement("script");
+        tag.async = true;
+        tag.src = "https://www.googletagmanager.com/gtag/js?id=" + measurementId;
+        document.head.appendChild(tag);
+
+        // Delegasi juga mencakup kartu yang dibuat ulang saat filter berubah.
+        document.addEventListener("click", (event) => {
+          const link = event.target.closest('a[href^="https://wa.me/"]');
+          if (!link) return;
+          const area = link.closest("section, header, footer, nav");
+          gtag("event", "whatsapp_click", {
+            cta_location: link.closest("article")
+              ? "menu_card"
+              : area?.id || area?.localName || "other",
+          });
+        });
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kedai Sajodo | Pesan Jajan Lewat WhatsApp</title>
     <meta
